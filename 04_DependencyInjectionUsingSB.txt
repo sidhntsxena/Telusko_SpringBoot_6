@@ -1,0 +1,28 @@
+SpringApplication.run(WithoutSpringWebApplication.class, args);
+
+This line creates container, inside JVM (IoC container)
+
+Type of this container Application Context
+
+Now suppose i create a class, and i will assume spring has created object for me of that class 
+
+How to get hold of that object
+
+First of all assumption was wrong, we have to tell spring boot to create an object of a class we want!
+For that we can use Annotation like @Component
+
+Now still the question is there how to get hold of that object??
+
+@SpringBootApplication
+public class WithoutSpringWebApplication {
+
+	public static void main(String[] args) {
+		ApplicationContext context = SpringApplication.run(WithoutSpringWebApplication.class, args); 
+		
+		dev d = context.getBean(dev.class);
+		d.build();
+	}
+
+}
+
+we have to use getBean method 

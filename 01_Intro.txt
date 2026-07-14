@@ -1,0 +1,8 @@
+What is Spring?
+Spring ek java framework hai 
+
+Why is Spring?
+SPring ko banaya gaya tha Java EE ke problem ko solve karne ke liye, cause Java EE ko configure karna difficult tha.
+
+
+

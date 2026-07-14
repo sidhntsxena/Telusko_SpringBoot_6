@@ -1,0 +1,124 @@
+Now there are two classes Dev , Laptop
+
+Dev is dependent on Lap
+
+In Dev class i would need object of Laptop
+
+Now Object, will be created by Spring we just have to tell Spring to create object 
+okay that will be done by @Component keyword in class Laptop
+
+And in dev i will create a reference of Laptop 
+
+Now Big Question how to connect, the object Spring created and reference we created in Dev class
+
+Using @Autowired Annotation
+
+-----code-----
+
+package com.example.WithoutSpringWeb;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+@Component
+public class dev {
+	
+	//field Injection (Not Recommended WHY??)
+//	@Autowired
+//	private Laptop lap;
+	
+	
+	//constructor injection
+//	private Laptop lap;
+//	
+//	public dev(Laptop lap) {
+//		this.lap = lap;
+//	}
+	
+		//setter injection
+	private Laptop lap;
+	
+	@Autowired
+	public void setLaptop(Laptop lap) {
+		this.lap = lap;
+	}
+	
+	
+	public void build() {
+		lap.compile();
+		System.out.print("code build ho gya");
+	}
+}
+
+--------------------
+
+There will be many autowiring done throughout the project, how does it know which reference we created will be connected to object created by spring???????
+
+It will do By Type, means by class which is Laptop
+
+What if i do Loose Coupling i.e I will create reference of interface rather than directly class????
+It will work cause Autowiring is done BY TYPE 
+
+
+Another Question What if 2 classes are iplementing that same interface now what will happen??
+It will not work!!!
+Because which class object it will use?? Spring will create Object of both classes cause we have told Spring to create Object, using @Component Annotation.
+
+There are some annotation here we can use to tell spring which object to use
+
+1> We have to give @Primary to class we want to Spring to create Object
+----code----
+package com.example.WithoutSpringWeb;
+
+import org.springframework.context.annotation.Primary;
+import org.springframework.stereotype.Component;
+
+@Component
+@Primary
+public class Laptop implements Computer{
+	public void compile() {
+		System.out.print("Haan bhai compoile ho gya");
+	}
+}
+
+
+2> @Qualifier("laptop")
+(laptop is object name, Spring create object with first small alphabet)
+
+----code----
+package com.example.WithoutSpringWeb;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Component;
+
+@Component
+public class dev {
+	
+	//field Injection
+//	@Autowired
+//	private Laptop lap;
+	
+	
+	//constructor injection
+//	private Laptop lap;
+//	
+//	public dev(Laptop lap) {
+//		this.lap = lap;
+//	}
+	
+		//setter injection
+	private Computer comp;
+	
+	@Autowired
+	@Qualifier("desktop")
+	public void setLaptop(Computer comp) {
+		this.comp = comp;
+	}
+	
+	
+	public void build() {
+		comp.compile();
+		System.out.print("code build ho gya");
+	}
+}

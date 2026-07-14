@@ -1,0 +1,27 @@
+We are sending data to client, for that we create applicatiom
+
+In application there will be layers which will
+- Take request
+- Apply buisnees logic
+- Talk to database
+
+All these layers are basically classes only
+
+And for controller to talk to service class we have to create objects 
+
+Now for 100s of classes creating object, and managing the cycle of object is difficult
+
+And this task of managing the cyvle of objects will be done by spring and this concept is known as IOC
+Inversion Of control
+
+Ioc is principle
+-----------------------------------------------
+DI is implementation of Ioc
+
+So DI is Design Pattern
+
+Dependency Injection are of 3 types
+
+- Constructor Injection
+- Setter Injection
+- Field Injection [Not Recommended ????]

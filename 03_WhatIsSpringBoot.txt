@@ -1,0 +1,18 @@
+In Spring there were some problems, we have to explicitly tell of which classes we want object 
+
+And also we need to configure tomcat server.
+
+----------------------------
+
+Then SpringBoot came to save the day, and you can run project in few minutes.
+
+-----------------------------
+
+Spring Boot is built on top of Spring.  
+
+So to create project 
+
+-> Go to start.spring.io
+-> Select Maven, give name and add Dependencies
+spring web => for web application
+-> And click on Generate
